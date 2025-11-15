@@ -1,0 +1,378 @@
+{
+  "info": {
+    "name": "Masjid Member Registration API",
+    "description": "API endpoints for managing Masjid community member registrations",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Create Member",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "headOfFamily",
+              "value": "Husband",
+              "type": "text"
+            },
+            {
+              "key": "fullName",
+              "value": "Ahmed Ali Khan",
+              "type": "text"
+            },
+            {
+              "key": "phoneNumber",
+              "value": "9876543210",
+              "type": "text"
+            },
+            {
+              "key": "alternateNumber",
+              "value": "9876543211",
+              "type": "text"
+            },
+            {
+              "key": "emailId",
+              "value": "ahmed@example.com",
+              "type": "text"
+            },
+            {
+              "key": "dateOfBirth",
+              "value": "1985-06-15",
+              "type": "text"
+            },
+            {
+              "key": "caste",
+              "value": "Dakni",
+              "type": "text"
+            },
+            {
+              "key": "aadharNumber",
+              "value": "234567891234",
+              "type": "text"
+            },
+            {
+              "key": "qualification",
+              "value": "Bachelor's Degree",
+              "type": "text"
+            },
+            {
+              "key": "occupationType",
+              "value": "Working",
+              "type": "text"
+            },
+            {
+              "key": "occupationDetails",
+              "value": "Software Developer",
+              "type": "text"
+            },
+            {
+              "key": "companyName",
+              "value": "Tech Solutions Ltd",
+              "type": "text"
+            },
+            {
+              "key": "monthlyIncome",
+              "value": "50000",
+              "type": "text"
+            },
+            {
+              "key": "houseType",
+              "value": "OwnHouse",
+              "type": "text"
+            },
+            {
+              "key": "address",
+              "value": "123 Main Street, Hyderabad, Telangana 500001",
+              "type": "text"
+            },
+            {
+              "key": "father",
+              "value": "{\"name\":\"Ali Khan\",\"status\":\"Alive\"}",
+              "type": "text"
+            },
+            {
+              "key": "mother",
+              "value": "{\"name\":\"Fatima Khan\",\"status\":\"Alive\"}",
+              "type": "text"
+            },
+            {
+              "key": "wives",
+              "value": "[{\"name\":\"Ayesha Khan\",\"dateOfBirth\":\"1990-03-20\",\"marriageDate\":\"2010-05-15\",\"caste\":\"Dakni\",\"maritalStatus\":\"Present\"}]",
+              "type": "text"
+            },
+            {
+              "key": "children",
+              "value": "[{\"name\":\"Omar Khan\",\"gender\":\"Male\",\"dateOfBirth\":\"2015-08-10\",\"marriageStatus\":\"Single\"}]",
+              "type": "text"
+            },
+            {
+              "key": "remarks",
+              "value": "Active community member",
+              "type": "text"
+            },
+            {
+              "key": "photo",
+              "type": "file",
+              "description": "Upload member photo (JPEG/PNG, max 2MB)"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/members",
+          "host": ["{{baseUrl}}"],
+          "path": ["members"]
+        }
+      }
+    },
+    {
+      "name": "Get All Members",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/members?page=1&limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["members"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "search",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "caste",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "occupationType",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "headOfFamily",
+              "value": "",
+              "disabled": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Member by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/members/{{memberId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["members", "{{memberId}}"]
+        }
+      }
+    },
+    {
+      "name": "Update Member",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "fullName",
+              "value": "Ahmed Ali Khan Updated",
+              "type": "text"
+            },
+            {
+              "key": "phoneNumber",
+              "value": "9876543212",
+              "type": "text"
+            },
+            {
+              "key": "emailId",
+              "value": "ahmed.updated@example.com",
+              "type": "text"
+            },
+            {
+              "key": "monthlyIncome",
+              "value": "60000",
+              "type": "text"
+            },
+            {
+              "key": "photo",
+              "type": "file",
+              "description": "Upload new member photo (optional)"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/members/{{memberId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["members", "{{memberId}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Member",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/members/{{memberId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["members", "{{memberId}}"]
+        }
+      }
+    },
+    {
+      "name": "Get Statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/members/stats",
+          "host": ["{{baseUrl}}"],
+          "path": ["members", "stats"]
+        }
+      }
+    },
+    {
+      "name": "Get Member Count",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/members/count",
+          "host": ["{{baseUrl}}"],
+          "path": ["members", "count"],
+          "query": [
+            {
+              "key": "caste",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "occupationType",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "headOfFamily",
+              "value": "",
+              "disabled": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search Members",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/members?search=Ahmed&caste=Dakni&occupationType=Working",
+          "host": ["{{baseUrl}}"],
+          "path": ["members"],
+          "query": [
+            {
+              "key": "search",
+              "value": "Ahmed"
+            },
+            {
+              "key": "caste",
+              "value": "Dakni"
+            },
+            {
+              "key": "occupationType",
+              "value": "Working"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter by Caste",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/members?caste=Dakni&page=1&limit=5",
+          "host": ["{{baseUrl}}"],
+          "path": ["members"],
+          "query": [
+            {
+              "key": "caste",
+              "value": "Dakni"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter by Occupation",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/members?occupationType=Working&page=1&limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["members"],
+          "query": [
+            {
+              "key": "occupationType",
+              "value": "Working"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
